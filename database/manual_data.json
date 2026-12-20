@@ -1,0 +1,10 @@
+{
+    "N": 20.0,
+    "P": 15.0,
+    "K": 40.0,
+    "ph": 6.5,
+    "ec": 0.8,
+    "rainfall": 120.0,
+    "crop": "Tomato",
+    "soil_type": "Loamy"
+}
