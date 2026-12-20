@@ -1,0 +1,2118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#205d3b">
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="default">
+
+    <meta name="description"
+          content="AgriGuard+ AI Powered Smart Agriculture System">
+
+    <title>AgriGuard+ | Smart Agriculture</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="manifest"
+          href="/static/manifest.json">
+
+    <link rel="icon"
+          href="/static/icons/icon-192.png">
+
+    <link rel="apple-touch-icon"
+          href="/static/icons/icon-192.png">
+
+    <style>
+
+        /* =================================
+           MOBILE APPLICATION SUPPORT
+        ================================= */
+
+        .mobile-nav {
+            display: none;
+        }
+
+        #installApp[hidden] {
+            display: none !important;
+        }
+
+        .camera-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .camera-actions button {
+            flex: 1;
+        }
+
+        .app-install-button {
+            background: #205d3b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            cursor: pointer;
+        }
+
+        .mobile-nav a.active {
+            color: #168343;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+
+            html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 15px;
+            }
+
+            body {
+                margin: 0;
+                overflow-x: hidden;
+            }
+
+            .sidebar {
+                display: none !important;
+            }
+
+            main {
+                margin-left: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0;
+                padding: 14px 14px 110px !important;
+                box-sizing: border-box;
+            }
+
+            .topbar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .top-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                width: 100%;
+            }
+
+            .hero {
+                display: block;
+                min-height: auto;
+                padding: 24px 20px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+                line-height: 1.2;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .hero-art {
+                display: none;
+            }
+
+            .hero-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 7px;
+            }
+
+            .sensor-grid {
+                display: grid;
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr)) !important;
+                gap: 10px;
+            }
+
+            .sensor-card {
+                min-width: 0;
+                padding: 14px;
+            }
+
+            .sensor-card .reading {
+                font-size: 25px;
+            }
+
+            .two-column,
+            .nutrient-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .form-grid,
+            .system-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            .form-grid label {
+                min-width: 0;
+            }
+
+            .form-grid input,
+            .form-grid select {
+                width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+            }
+
+            input,
+            select,
+            button {
+                font-size: 16px;
+            }
+
+            .button-row {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .button-row button {
+                width: 100%;
+            }
+
+            .panel {
+                min-width: 0;
+                padding: 16px;
+            }
+
+            .section-heading {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+
+            .table-wrap {
+                width: 100%;
+                overflow-x: auto;
+            }
+
+            canvas {
+                max-width: 100%;
+            }
+
+            #imagePreview {
+                max-width: 100%;
+                max-height: 300px;
+                object-fit: contain;
+                border-radius: 12px;
+            }
+
+            .camera-actions {
+                flex-direction: column;
+            }
+
+            .camera-actions button {
+                width: 100%;
+            }
+
+            .welcome-card {
+                width: 90%;
+                max-width: 400px;
+                box-sizing: border-box;
+            }
+
+            section {
+                scroll-margin-top: 15px;
+            }
+
+            /* MOBILE BOTTOM NAVIGATION */
+
+            .mobile-nav {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+
+                background: #ffffff;
+
+                border-top: 1px solid #dce7df;
+
+                padding: 12px 4px;
+
+                padding-bottom:
+                    calc(12px + env(safe-area-inset-bottom));
+
+                z-index: 900;
+
+                box-shadow: 0 -4px 20px #0000000d;
+            }
+
+            .mobile-nav a {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+                color: #205d3b;
+                text-decoration: none;
+
+                font-size: 10px;
+                gap: 5px;
+            }
+
+            .mobile-nav .nav-icon {
+                font-size: 21px;
+            }
+
+        }
+
+        @media (max-width: 360px) {
+
+            .form-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .mobile-nav a {
+                font-size: 9px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- =====================================
+     LANGUAGE SELECTION
+===================================== -->
+
+<div id="welcome" class="welcome">
+
+    <div class="welcome-card">
+
+        <div class="welcome-logo">🌱</div>
+
+        <h1>AgriGuard+</h1>
+
+        <p>Intelligence for every acre</p>
+
+        <div class="welcome-divider"></div>
+
+        <h3>Select your language</h3>
+
+        <p>உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்</p>
+
+        <button onclick="selectLanguage('en')">
+            English
+        </button>
+
+        <button onclick="selectLanguage('ta')">
+            தமிழ்
+        </button>
+
+        <small>
+            Offline Agricultural Intelligence
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     DESKTOP SIDEBAR
+===================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo">🌱</div>
+
+        <div>
+
+            <h2>AgriGuard+</h2>
+
+            <small>Smart Agriculture</small>
+
+        </div>
+
+    </div>
+
+    <p class="nav-heading">WORKSPACE</p>
+
+    <nav>
+
+        <a href="#overview" class="nav-link active">
+
+            <span>▦</span>
+
+            <span data-t="overview">
+                Overview
+            </span>
+
+        </a>
+
+        <a href="#soil" class="nav-link">
+
+            <span>🌱</span>
+
+            <span data-t="soil">
+                Soil Intelligence
+            </span>
+
+        </a>
+
+        <a href="#fertilizer" class="nav-link">
+
+            <span>🍃</span>
+
+            <span data-t="fertilizer">
+                Fertilizer AI
+            </span>
+
+        </a>
+
+        <a href="#leaf" class="nav-link">
+
+            <span>🔍</span>
+
+            <span data-t="leaf">
+                Plant Health AI
+            </span>
+
+        </a>
+
+        <a href="#prediction" class="nav-link">
+
+            <span>↗</span>
+
+            <span data-t="prediction">
+                Predictive AI
+            </span>
+
+        </a>
+
+        <a href="#history" class="nav-link">
+
+            <span>◷</span>
+
+            <span data-t="history">
+                Historical Data
+            </span>
+
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+        <div class="local-status">
+
+            <span class="green-dot"></span>
+
+            Local AI System
+
+        </div>
+
+        <small>
+            ESP8266 · Machine Learning
+        </small>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================
+     MAIN CONTENT
+===================================== -->
+
+<main>
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div>
+
+            <small data-t="workspace">
+                Agriculture Workspace
+            </small>
+
+            <h1 data-t="dashboard">
+                Field Dashboard
+            </h1>
+
+        </div>
+
+        <div class="top-actions">
+
+            <span class="status" id="serverStatus">
+                Connecting
+            </span>
+
+            <select id="language"
+                    onchange="selectLanguage(this.value)">
+
+                <option value="en">
+                    English
+                </option>
+
+                <option value="ta">
+                    தமிழ்
+                </option>
+
+            </select>
+
+            <button type="button"
+                    id="installApp"
+                    class="app-install-button"
+                    hidden>
+
+                Install App
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         OVERVIEW
+    ================================= -->
+
+    <section id="overview">
+
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    AGRIGUARD+ INTELLIGENCE PLATFORM
+                </span>
+
+                <h1 data-t="heroTitle">
+
+                    Grow smarter.<br>
+
+                    Harvest better.
+
+                </h1>
+
+                <p data-t="heroText">
+
+                    Intelligent field monitoring,
+                    soil analysis and AI-powered
+                    agricultural decisions.
+
+                </p>
+
+                <div class="hero-tags">
+
+                    <span>IoT Monitoring</span>
+
+                    <span>Machine Learning</span>
+
+                    <span>Offline AI</span>
+
+                </div>
+
+            </div>
+
+            <div class="hero-art">
+
+                <svg viewBox="0 0 400 240">
+
+                    <circle cx="305"
+                            cy="55"
+                            r="34"
+                            fill="#efd184"/>
+
+                    <path d="M0 130 Q100 20 210 130
+                             T430 105 V240 H0Z"
+                          fill="#789d65"/>
+
+                    <path d="M0 170 Q120 75 240 150
+                             T430 140 V240 H0Z"
+                          fill="#a4c18a"/>
+
+                    <path d="M0 240 Q150 110 400 175
+                             V240Z"
+                          fill="#d4e4b6"/>
+
+                    <g stroke="#557b49"
+                       stroke-width="5"
+                       fill="none">
+
+                        <path d="M30 240
+                                 Q110 170 230 160"/>
+
+                        <path d="M130 240
+                                 Q210 180 290 169"/>
+
+                        <path d="M240 240
+                                 Q300 190 360 180"/>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+        </div>
+
+
+        <!-- LIVE SENSOR CONDITIONS -->
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2 data-t="liveSensors">
+                    Live Field Conditions
+                </h2>
+
+                <p id="lastUpdate">
+                    Waiting for sensor data
+                </p>
+
+            </div>
+
+            <span id="sensorStatus"
+                  class="status offline">
+
+                Offline
+
+            </span>
+
+        </div>
+
+
+        <div class="sensor-grid">
+
+            <!-- AIR TEMPERATURE -->
+
+            <article class="sensor-card">
+
+                <div class="sensor-icon orange">
+                    🌡
+                </div>
+
+                <p data-t="temperature">
+                    Air Temperature
+                </p>
+
+                <div class="reading">
+
+                    <span id="temperature">
+                        --
+                    </span>
+
+                    <small>°C</small>
+
+                </div>
+
+            </article>
+
+
+            <!-- AIR HUMIDITY -->
+
+            <article class="sensor-card">
+
+                <div class="sensor-icon blue">
+                    💧
+                </div>
+
+                <p data-t="humidity">
+                    Air Humidity
+                </p>
+
+                <div class="reading">
+
+                    <span id="humidity">
+                        --
+                    </span>
+
+                    <small>% RH</small>
+
+                </div>
+
+            </article>
+
+
+            <!-- SOIL MOISTURE -->
+
+            <article class="sensor-card">
+
+                <div class="sensor-icon green">
+                    🌱
+                </div>
+
+                <p data-t="moisture">
+                    Soil Moisture
+                </p>
+
+                <div class="reading">
+
+                    <span id="moisture">
+                        --
+                    </span>
+
+                    <small>%</small>
+
+                </div>
+
+            </article>
+
+
+            <!-- SOIL TEMPERATURE -->
+
+            <article class="sensor-card">
+
+                <div class="sensor-icon brown">
+                    🌡
+                </div>
+
+                <p data-t="soilTemperature">
+                    Soil Temperature
+                </p>
+
+                <div class="reading">
+
+                    <span id="soil_temperature">
+                        --
+                    </span>
+
+                    <small>°C</small>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- FIELD ALERTS -->
+
+        <div class="panel alert-panel">
+
+            <h3 data-t="alerts">
+                Field Alerts
+            </h3>
+
+            <div id="alerts" class="result">
+
+                No analysis available.
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         SOIL INTELLIGENCE
+    ================================= -->
+
+    <section id="soil">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2 data-t="soil">
+                    Soil Intelligence
+                </h2>
+
+                <p data-t="soilDescription">
+
+                    Enter your soil test values.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <form id="soilForm">
+
+                <div class="form-grid">
+
+                    <!-- NITROGEN -->
+
+                    <label>
+
+                        <span data-t="nitrogen">
+                            Nitrogen (N)
+                        </span>
+
+                        <input type="number"
+                               id="N"
+                               min="0"
+                               max="10000"
+                               step="any"
+                               required>
+
+                    </label>
+
+
+                    <!-- PHOSPHORUS -->
+
+                    <label>
+
+                        <span data-t="phosphorus">
+                            Phosphorus (P)
+                        </span>
+
+                        <input type="number"
+                               id="P"
+                               min="0"
+                               max="10000"
+                               step="any"
+                               required>
+
+                    </label>
+
+
+                    <!-- POTASSIUM -->
+
+                    <label>
+
+                        <span data-t="potassium">
+                            Potassium (K)
+                        </span>
+
+                        <input type="number"
+                               id="K"
+                               min="0"
+                               max="10000"
+                               step="any"
+                               required>
+
+                    </label>
+
+
+                    <!-- SOIL PH -->
+
+                    <label>
+
+                        <span>Soil pH</span>
+
+                        <input type="number"
+                               id="ph"
+                               min="0"
+                               max="14"
+                               step="any"
+                               required>
+
+                    </label>
+
+
+                    <!-- EC -->
+
+                    <label>
+
+                        <span>EC (dS/m)</span>
+
+                        <input type="number"
+                               id="ec"
+                               min="0"
+                               max="100"
+                               step="any"
+                               required>
+
+                    </label>
+
+
+                    <!-- RAINFALL -->
+
+                    <label>
+
+                        <span data-t="rainfall">
+                            Rainfall (mm)
+                        </span>
+
+                        <input type="number"
+                               id="rainfall"
+                               min="0"
+                               max="10000"
+                               step="any"
+                               required>
+
+                    </label>
+
+
+                    <!-- CROP SELECTION -->
+
+                    <label>
+
+                        <span data-t="crop">
+                            Select Crop
+                        </span>
+
+                        <select id="crop">
+
+                            <option value="Tomato">
+                                Tomato
+                            </option>
+
+                            <option value="Paddy">
+                                Paddy
+                            </option>
+
+                            <option value="Rice">
+                                Rice
+                            </option>
+
+                            <option value="Maize">
+                                Maize
+                            </option>
+
+                            <option value="Wheat">
+                                Wheat
+                            </option>
+
+                            <option value="Cotton">
+                                Cotton
+                            </option>
+
+                            <option value="Sugarcane">
+                                Sugarcane
+                            </option>
+
+                            <option value="Ground Nuts">
+                                Ground Nuts
+                            </option>
+
+                            <option value="Millets">
+                                Millets
+                            </option>
+
+                            <option value="Pulses">
+                                Pulses
+                            </option>
+
+                            <option value="Potato">
+                                Potato
+                            </option>
+
+                            <option value="Bell Pepper">
+                                Bell Pepper
+                            </option>
+
+                            <option value="Banana">
+                                Banana
+                            </option>
+
+                            <option value="Mango">
+                                Mango
+                            </option>
+
+                            <option value="Coconut">
+                                Coconut
+                            </option>
+
+                            <option value="Barley">
+                                Barley
+                            </option>
+
+                            <option value="Oil seeds">
+                                Oil seeds
+                            </option>
+
+                            <option value="Tobacco">
+                                Tobacco
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- SOIL TYPE -->
+
+                    <label>
+
+                        <span data-t="soilType">
+                            Soil Type
+                        </span>
+
+                        <select id="soil_type">
+
+                            <option value="Loamy">
+                                Loamy
+                            </option>
+
+                            <option value="Black">
+                                Black
+                            </option>
+
+                            <option value="Clayey">
+                                Clayey
+                            </option>
+
+                            <option value="Red">
+                                Red
+                            </option>
+
+                            <option value="Sandy">
+                                Sandy
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+
+                <p class="note" data-t="soilNote">
+
+                    Use soil test units and rainfall
+                    periods consistent with the
+                    training dataset.
+
+                    Reference limits are experimental.
+
+                </p>
+
+                <p class="note">
+
+                    NPK, pH and EC are manually entered.
+                    Estimated values are not direct
+                    sensor measurements.
+
+                </p>
+
+
+                <div class="button-row">
+
+                    <button type="submit"
+                            data-t="save">
+
+                        Save Soil Data
+
+                    </button>
+
+                    <button type="button"
+                            id="analyzeButton"
+                            class="secondary"
+                            onclick="analyzeSoil()"
+                            data-t="analyze">
+
+                        Run AI Analysis
+
+                    </button>
+
+                </div>
+
+                <p id="soilMessage"
+                   class="message">
+                </p>
+
+            </form>
+
+        </div>
+
+
+        <!-- NUTRIENT RESULTS -->
+
+        <div id="nutrientResults"
+             class="nutrient-grid">
+
+            <div class="panel">
+                Nitrogen —
+            </div>
+
+            <div class="panel">
+                Phosphorus —
+            </div>
+
+            <div class="panel">
+                Potassium —
+            </div>
+
+        </div>
+
+
+        <!-- SOIL ASSESSMENT -->
+
+        <div class="panel">
+
+            <h3 data-t="assessment">
+                Soil Assessment
+            </h3>
+
+            <p id="analysisTime"
+               class="note">
+            </p>
+
+            <div id="soilAssessment"
+                 class="result">
+
+                Run AI analysis to view
+                soil assessment.
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         FERTILIZER INTELLIGENCE
+    ================================= -->
+
+    <section id="fertilizer">
+
+        <div class="section-heading">
+
+            <h2 data-t="fertilizer">
+                Fertilizer Intelligence
+            </h2>
+
+        </div>
+
+
+        <div class="two-column">
+
+            <!-- NATURAL FERTILIZERS -->
+
+            <div class="panel natural-panel">
+
+                <span class="eyebrow">
+                    PRIORITY 01
+                </span>
+
+                <h3 data-t="natural">
+                    Natural Fertilizers
+                </h3>
+
+                <div id="naturalResults"
+                     class="result">
+
+                    No recommendations available.
+
+                </div>
+
+            </div>
+
+
+            <!-- CHEMICAL FERTILIZERS -->
+
+            <div class="panel">
+
+                <span class="eyebrow">
+                    PRIORITY 02
+                </span>
+
+                <h3 data-t="chemical">
+                    Chemical Alternatives
+                </h3>
+
+                <div id="chemicalResults"
+                     class="result">
+
+                    No recommendations available.
+
+                </div>
+
+                <p id="fertilizerModel"
+                   class="note">
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CROP RECOMMENDATION -->
+
+        <div class="panel">
+
+            <h3 data-t="cropRecommendation">
+
+                AI Crop Recommendations
+
+            </h3>
+
+            <div id="cropResults"
+                 class="result">
+
+                No analysis available.
+
+            </div>
+
+            <p class="note" data-t="cropNote">
+
+                Model scores are not guaranteed
+                crop suitability.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         PLANT HEALTH AI
+    ================================= -->
+
+    <section id="leaf">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2 data-t="leaf">
+                    Plant Health AI
+                </h2>
+
+                <p>
+
+                    MobileNetV3 · Tomato · Potato
+                    · Bell Pepper
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="two-column">
+
+            <div class="panel">
+
+                <form id="leafForm">
+
+                    <label for="leafImage"
+                           class="upload-area">
+
+                        <div class="upload-icon">
+                            🌿
+                        </div>
+
+                        <strong data-t="upload">
+
+                            Upload Leaf Image
+
+                        </strong>
+
+                        <small>
+                            JPG · PNG · WEBP
+                        </small>
+
+                        <input type="file"
+                               id="leafImage"
+                               name="image"
+                               accept="image/jpeg,image/png,image/webp"
+                               required>
+
+                        <img id="imagePreview"
+                             alt="Leaf preview"
+                             hidden>
+
+                    </label>
+
+
+                    <!-- LIVE CAMERA BUTTONS -->
+
+                    <div class="camera-actions">
+
+                        <button type="button"
+                                onclick="openLeafCamera()">
+
+                            📷 Capture Live Photo
+
+                        </button>
+
+                        <button type="button"
+                                class="secondary"
+                                onclick="openLeafGallery()">
+
+                            🖼 Choose from Gallery
+
+                        </button>
+
+                    </div>
+
+                    <p class="note">
+
+                        Capture a clear image of the
+                        affected leaf in good lighting.
+
+                        Maximum upload size: 10 MB.
+
+                    </p>
+
+
+                    <button type="submit"
+                            data-t="scan">
+
+                        Analyze Leaf
+
+                    </button>
+
+                    <p id="leafMessage"
+                       class="message">
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <!-- DISEASE DETECTION RESULT -->
+
+            <div class="panel">
+
+                <h3 data-t="detection">
+
+                    AI Detection Result
+
+                </h3>
+
+                <div id="leafResult"
+                     class="result">
+
+                    Upload a leaf image to begin.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DISEASE MANAGEMENT -->
+
+        <div class="two-column">
+
+            <div class="panel natural-panel">
+
+                <h3 data-t="naturalTreatment">
+
+                    Natural Disease Management
+
+                </h3>
+
+                <div id="naturalTreatment"
+                     class="result">
+
+                    —
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3 data-t="chemicalTreatment">
+
+                    Chemical Management
+
+                </h3>
+
+                <div id="chemicalTreatment"
+                     class="result">
+
+                    —
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREVENTIVE MEASURES -->
+
+        <div class="panel">
+
+            <h3 data-t="prevention">
+
+                Preventive Measures
+
+            </h3>
+
+            <div id="prevention"
+                 class="result">
+
+                —
+
+            </div>
+
+            <p class="note" data-t="leafNote">
+
+                AI prediction is not a confirmed
+                diagnosis.
+
+                Verify before applying treatments.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         PREDICTIVE INTELLIGENCE
+    ================================= -->
+
+    <section id="prediction">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2 data-t="prediction">
+
+                    Predictive Intelligence
+
+                </h2>
+
+                <p data-t="forecastDescription">
+
+                    Short-term field condition
+                    forecasting
+
+                </p>
+
+            </div>
+
+            <select id="forecastMode"
+                    onchange="loadForecast()">
+
+                <option value="live"
+                        data-t="liveField">
+
+                    Live Field
+
+                </option>
+
+                <option value="demo"
+                        data-t="demo">
+
+                    Simulated Demo
+
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- FORECAST CHART -->
+
+        <div class="panel">
+
+            <p id="forecastLabel"
+               class="note">
+            </p>
+
+            <h3 data-t="moistureForecast">
+
+                Soil Moisture Forecast
+
+            </h3>
+
+            <canvas id="forecastChart"></canvas>
+
+            <div id="forecastTable"
+                 class="table-wrap">
+            </div>
+
+        </div>
+
+
+        <div class="two-column">
+
+            <!-- IRRIGATION EARLY WARNING -->
+
+            <div class="panel alert-panel">
+
+                <h3 data-t="irrigation">
+
+                    Irrigation Early Warning
+
+                </h3>
+
+                <div id="irrigationResult"
+                     class="result">
+
+                    Waiting for historical readings.
+
+                </div>
+
+            </div>
+
+
+            <!-- ENVIRONMENTAL RISK -->
+
+            <div class="panel">
+
+                <h3 data-t="risk">
+
+                    Environmental Disease Risk
+
+                </h3>
+
+                <div id="riskResult"
+                     class="result">
+
+                    —
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <p class="note" data-t="forecastNote">
+
+            Experimental forecasts may change due
+            to rainfall, irrigation and weather
+            conditions.
+
+        </p>
+
+    </section>
+
+
+    <!-- =================================
+         HISTORICAL DATA
+    ================================= -->
+
+    <section id="history">
+
+        <div class="section-heading">
+
+            <h2 data-t="history">
+
+                Historical Data
+
+            </h2>
+
+            <button type="button"
+                    class="secondary"
+                    onclick="loadHistory()"
+                    data-t="refresh">
+
+                Refresh
+
+            </button>
+
+        </div>
+
+
+        <div class="panel">
+
+            <canvas id="historyChart"></canvas>
+
+            <div id="historyTable"
+                 class="table-wrap">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         SYSTEM INFORMATION
+    ================================= -->
+
+    <div class="panel system-panel">
+
+        <h3 data-t="systemStatus">
+
+            System Information
+
+        </h3>
+
+        <div class="system-grid">
+
+            <div>
+
+                <small data-t="sensorRecords">
+
+                    Sensor Records
+
+                </small>
+
+                <strong id="sensorCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <small data-t="analysisRecords">
+
+                    AI Reports
+
+                </small>
+
+                <strong id="analysisCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <small data-t="leafRecords">
+
+                    Leaf Records
+
+                </small>
+
+                <strong id="leafCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <small>TFT API</small>
+
+                <strong id="tftStatus">
+                    —
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        AgriGuard+ — Intelligence for every acre
+
+        <br>
+
+        Smart Farming. Intelligent Protection.
+        Sustainable Growth.
+
+        <br>
+
+        Offline agricultural decision-support prototype
+
+    </footer>
+
+</main>
+
+
+<!-- =====================================
+     MOBILE APPLICATION NAVIGATION
+===================================== -->
+
+<nav class="mobile-nav"
+     aria-label="Mobile navigation">
+
+    <a href="#overview" class="active">
+
+        <span class="nav-icon">
+            🏠
+        </span>
+
+        <span class="mobile-label"
+              data-en="Home"
+              data-ta="முகப்பு">
+            Home
+        </span>
+
+    </a>
+
+
+    <a href="#soil">
+
+        <span class="nav-icon">
+            🌱
+        </span>
+
+        <span class="mobile-label"
+              data-en="Soil"
+              data-ta="மண்">
+            Soil
+        </span>
+
+    </a>
+
+
+    <a href="#fertilizer">
+
+        <span class="nav-icon">
+            🍃
+        </span>
+
+        <span class="mobile-label"
+              data-en="Fertilizer"
+              data-ta="உரம்">
+            Fertilizer
+        </span>
+
+    </a>
+
+
+    <a href="#leaf">
+
+        <span class="nav-icon">
+            📷
+        </span>
+
+        <span class="mobile-label"
+              data-en="Scan"
+              data-ta="படம்">
+            Scan
+        </span>
+
+    </a>
+
+
+    <a href="#prediction">
+
+        <span class="nav-icon">
+            📈
+        </span>
+
+        <span class="mobile-label"
+              data-en="Predict"
+              data-ta="கணிப்பு">
+            Predict
+        </span>
+
+    </a>
+
+
+    <a href="#history">
+
+        <span class="nav-icon">
+            🕒
+        </span>
+
+        <span class="mobile-label"
+              data-en="History"
+              data-ta="வரலாறு">
+            History
+        </span>
+
+    </a>
+
+</nav>
+
+
+<!-- =====================================
+     EXISTING JAVASCRIPT
+===================================== -->
+
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+
+<!-- =====================================
+     MOBILE AND PWA JAVASCRIPT
+===================================== -->
+
+<script>
+
+    // =================================
+    // CAMERA CAPTURE
+    // =================================
+
+    function openLeafCamera() {
+
+        const input =
+            document.getElementById("leafImage");
+
+        input.setAttribute(
+            "capture",
+            "environment"
+        );
+
+        input.click();
+
+    }
+
+
+    // =================================
+    // GALLERY UPLOAD
+    // =================================
+
+    function openLeafGallery() {
+
+        const input =
+            document.getElementById("leafImage");
+
+        input.removeAttribute("capture");
+
+        input.click();
+
+    }
+
+
+    // =================================
+    // PWA SERVICE WORKER
+    // =================================
+
+    if (
+        "serviceWorker" in navigator &&
+        window.isSecureContext
+    ) {
+
+        window.addEventListener("load", () => {
+
+            navigator.serviceWorker
+                .register("/sw.js")
+
+                .then(registration => {
+
+                    console.log(
+                        "AgriGuard+ PWA Ready"
+                    );
+
+                    console.log(
+                        "Service Worker Scope:",
+                        registration.scope
+                    );
+
+                })
+
+                .catch(error => {
+
+                    console.error(
+                        "Service Worker Error:",
+                        error
+                    );
+
+                });
+
+        });
+
+    } else {
+
+        console.log(
+            "Full PWA support requires a secure context."
+        );
+
+    }
+
+
+    // =================================
+    // APP INSTALLATION
+    // =================================
+
+    let agriInstallPrompt = null;
+
+    const agriInstallButton =
+        document.getElementById("installApp");
+
+
+    window.addEventListener(
+        "beforeinstallprompt",
+        event => {
+
+            event.preventDefault();
+
+            agriInstallPrompt = event;
+
+            agriInstallButton.hidden = false;
+
+        }
+    );
+
+
+    agriInstallButton.addEventListener(
+        "click",
+        async () => {
+
+            if (!agriInstallPrompt) {
+                return;
+            }
+
+            try {
+
+                await agriInstallPrompt.prompt();
+
+                const result =
+                    await agriInstallPrompt.userChoice;
+
+                console.log(
+                    "Installation result:",
+                    result.outcome
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Installation failed:",
+                    error
+                );
+
+            } finally {
+
+                agriInstallPrompt = null;
+
+                agriInstallButton.hidden = true;
+
+            }
+
+        }
+    );
+
+
+    window.addEventListener(
+        "appinstalled",
+        () => {
+
+            agriInstallButton.hidden = true;
+
+            agriInstallPrompt = null;
+
+            console.log(
+                "AgriGuard+ Installed Successfully"
+            );
+
+        }
+    );
+
+
+    // =================================
+    // MOBILE NAVIGATION
+    // =================================
+
+    const mobileLinks =
+        document.querySelectorAll(".mobile-nav a");
+
+
+    mobileLinks.forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            mobileLinks.forEach(item => {
+
+                item.classList.remove("active");
+
+            });
+
+            link.classList.add("active");
+
+        });
+
+    });
+
+
+    // =================================
+    // AUTOMATIC ACTIVE SECTION
+    // =================================
+
+    if ("IntersectionObserver" in window) {
+
+        const mobileSections =
+            document.querySelectorAll("main section[id]");
+
+        const mobileObserver =
+            new IntersectionObserver(
+
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            const sectionId =
+                                entry.target.id;
+
+                            mobileLinks.forEach(link => {
+
+                                link.classList.toggle(
+
+                                    "active",
+
+                                    link.getAttribute("href")
+                                    === "#" + sectionId
+
+                                );
+
+                            });
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    rootMargin: "-15% 0px -60% 0px",
+                    threshold: 0
+                }
+
+            );
+
+        mobileSections.forEach(section => {
+
+            mobileObserver.observe(section);
+
+        });
+
+    }
+
+
+    // =================================
+    // MOBILE LANGUAGE SUPPORT
+    // =================================
+
+    function updateMobileLanguage() {
+
+        const languageSelector =
+            document.getElementById("language");
+
+        const selectedLanguage =
+            languageSelector.value === "ta"
+            ? "ta"
+            : "en";
+
+        document.querySelectorAll(".mobile-label")
+            .forEach(label => {
+
+                label.textContent =
+                    label.dataset[selectedLanguage];
+
+            });
+
+        document.documentElement.lang =
+            selectedLanguage;
+
+        agriInstallButton.textContent =
+            selectedLanguage === "ta"
+            ? "செயலியை நிறுவு"
+            : "Install App";
+
+    }
+
+
+    document.getElementById("language")
+        .addEventListener(
+            "change",
+            updateMobileLanguage
+        );
+
+
+    document.querySelectorAll("#welcome button")
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    setTimeout(
+                        updateMobileLanguage,
+                        100
+                    );
+
+                }
+            );
+
+        });
+
+
+    window.addEventListener(
+        "load",
+        updateMobileLanguage
+    );
+
+
+    // =================================
+    // CONNECTION STATUS
+    // =================================
+
+    window.addEventListener("offline", () => {
+
+        console.log(
+            "Network connection unavailable"
+        );
+
+    });
+
+
+    window.addEventListener("online", () => {
+
+        console.log(
+            "Network connection restored"
+        );
+
+        if (typeof loadDashboard === "function") {
+
+            loadDashboard();
+
+        }
+
+    });
+
+
+    console.log(
+        "=================================="
+    );
+
+    console.log(
+        "AgriGuard+ Mobile Application"
+    );
+
+    console.log(
+        "AI Powered Smart Agriculture"
+    );
+
+    console.log(
+        "=================================="
+    );
+
+</script>
+
+</body>
+
+</html>
