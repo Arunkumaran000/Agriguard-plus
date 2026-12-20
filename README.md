@@ -255,3 +255,86 @@ Coimbatore, Tamil Nadu, India
 To make intelligent agricultural technology accessible to farmers by combining affordable hardware, meaningful data, and practical artificial intelligence.
 
 **AgriGuard+ — Technology that understands the land.**
+
+## Installation and Setup
+
+### Requirements
+
+- Python 3.11
+- ESP8266 NodeMCU
+- Arduino IDE
+- Laptop or PC
+- Local Wi-Fi network
+
+### Running the AI Server
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Arunkumaran000/Agriguard-plus.git
+cd Agriguard-plus
+```
+
+Create a Python virtual environment:
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the application:
+
+```bash
+python app.py
+```
+
+Open the dashboard:
+
+http://127.0.0.1:5000
+
+For mobile access, connect the phone and laptop
+to the same local network and use the laptop's
+local IP address with port 5000.
+
+## Hardware Prototype
+
+![Field Monitoring Unit](images/slave_node.jpg)
+
+## Web Dashboard
+
+![Dashboard](images/dashboard.png)
+
+## Plant Disease Detection
+
+![Plant Health AI](images/leaf_disease_detection.png)
+
+## Project Documentation
+
+[View Detailed Project Report](docs/AgriGuard_Updated_Report.pdf)
+
+## Datasets
+
+The original training datasets are excluded due
+to their large file sizes. Trained models and
+training scripts are included in the repository.
+
+## Future Enhancements
+
+- Long-range LoRa communication
+- Automated irrigation control
+- Weatherproof field monitoring unit
+- Drone and rover-based agricultural monitoring
+- Smart farm surveillance
+
+## Project Status
+
+Working prototype developed for agricultural
+monitoring and AI-assisted decision support.
+Further field validation and hardware
+improvements are planned.
